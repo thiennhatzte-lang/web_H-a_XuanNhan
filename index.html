@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinh Phục Môn Hóa Cùng Xuân Nhân - Luyện Thi THPT Quốc Gia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#082f49',
+            },
+            chem: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tùy chỉnh hiển thị công thức hóa học và thanh cuộn mượt mà */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    sub, sup {
+      font-size: 74%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Hiệu ứng chuyển động nhẹ */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER CỐ ĐỊNH ==================== -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-brand-900 via-brand-800 to-chem-700 text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Thương hiệu & Logo Hóa học -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shadow-inner shrink-0">
+          <!-- Icon Bình tam giác Hóa học SVG -->
+          <svg class="w-6 h-6 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.172a2 2 0 01-.586 1.414l-4.828 4.828A2 2 0 004 15.828V19a2 2 0 002 2h12a2 2 0 002-2v-3.172a2 2 0 00-.586-1.414l-4.828-4.828A2 2 0 0114 8.172V3" />
+            <path stroke-linecap="round" d="M6.5 16h11" class="text-cyan-200" />
+            <circle cx="10" cy="18.5" r="0.8" fill="currentColor" />
+            <circle cx="14.5" cy="17.8" r="1" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight">
+              Chinh Phục Môn Hóa Cùng <span class="text-teal-300">Xuân Nhân</span>
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-400/20 text-teal-200 border border-teal-300/30">
+              GDPT 2018
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-blue-100/90 truncate max-w-[230px] sm:max-w-md" id="exam-subtitle">
+            Đề 01: THPT Chuyên Nguyễn Thị Minh Khai - TP. Cần Thơ (22 câu • 8,5 điểm)
+          </p>
+        </div>
+      </div>
+
+      <!-- Bộ điều khiển Thời gian, Tiến độ & Nút Nộp bài -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Thanh tiến độ mini (Desktop) -->
+        <div class="hidden lg:flex flex-col items-end mr-1">
+          <div class="text-xs text-blue-100 font-medium mb-1">
+            Đã hoàn thành: <span id="header-progress-text" class="font-bold text-teal-300">0/22</span> câu
+          </div>
+          <div class="w-36 h-2 bg-white/15 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-teal-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Đồng hồ đếm ngược -->
+        <div id="timer-box" class="flex items-center gap-1.5 bg-slate-900/50 border border-white/20 px-2.5 sm:px-3.5 py-1.5 rounded-xl shadow-inner">
+          <svg class="w-4 h-4 text-teal-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display" class="font-mono font-bold text-sm sm:text-base tracking-wider text-white">40:00</span>
+          <button id="btn-config-time" onclick="openTimeModal()" title="Tùy chỉnh thời gian làm bài" class="ml-1 text-blue-200 hover:text-white p-0.5 rounded transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Nút Nộp bài / Làm lại -->
+        <button id="btn-submit-exam" onclick="confirmSubmitExam()" class="bg-teal-500 hover:bg-teal-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== THANH CHỌN ĐỀ & CHẾ ĐỘ HỌC ==================== -->
+  <div class="bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-semibold text-slate-500">Bộ đề luyện tập:</span>
+        <button onclick="switchExamSet('cantho')" id="tab-exam-cantho" class="px-3 py-1.5 rounded-lg font-semibold bg-brand-50 text-brand-700 border border-brand-200 transition">
+          Đề 01: Chuyên Nguyễn Thị Minh Khai - Cần Thơ (Chuẩn 22 câu)
+        </button>
+        <button onclick="switchExamSet('ninhbinh')" id="tab-exam-ninhbinh" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:bg-slate-100 border border-transparent transition">
+          Đề 02: Tổng hợp Chuyên Sở Ninh Bình & Đồng Nai
+        </button>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-600"></span> Phần I: 18 câu (4,5đ)</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-chem-600"></span> Phần II: 4 câu Đ/S (4,0đ)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KHU VỰC NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+
+    <!-- BẢNG KẾT QUẢ SAU KHI NỘP BÀI (Ẩn khi đang thi) -->
+    <section id="result-banner" class="hidden mb-6 fade-in">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-brand-800 to-chem-700 px-5 sm:px-8 py-5 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-teal-200 mb-1.5">
+              KẾT QUẢ BÀI THI THỬ THPT QUỐC GIA
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Hoàn Thành Bài Luyện Tập!</h2>
+            <p id="mentor-message" class="text-sm text-blue-100 mt-1 max-w-2xl leading-relaxed">
+              Thầy Xuân Nhân chúc mừng em đã hoàn thành bài thi. Hãy xem kỹ từng lời giải bên dưới để nắm chắc phương pháp nhé!
+            </p>
+          </div>
+          <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-3.5 shrink-0">
+            <div class="text-center">
+              <div class="text-xs uppercase tracking-wider text-teal-200 font-semibold">Tổng điểm</div>
+              <div class="text-3xl sm:text-4xl font-black text-white">
+                <span id="score-total">0.00</span><span class="text-lg font-semibold text-blue-200">/8,5</span>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-white/20"></div>
+            <div class="text-center">
+              <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Quy đổi hệ 10</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-teal-300" id="score-scale10">0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thống kê chi tiết từng phần -->
+        <div class="p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-slate-50/70 border-b border-slate-200">
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+            <div class="text-xs text-slate-500 font-medium">Phần I (Nhiều lựa chọn)</div>
+            <div class="text-lg sm:text-xl font-bold text-brand-700 mt-0.5">
+              <span id="stat-p1-correct">0</span>/18 câu <span class="text-xs font-semibold text-slate-500">(<span id="stat-p1-score">0.00</span>đ)</span>
+            </div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+            <div class="text-xs text-slate-500 font-medium">Phần II (Đúng / Sai)</div>
+            <div class="text-lg sm:text-xl font-bold text-chem-700 mt-0.5">
+              <span id="stat-p2-score">0.00</span>/4,00 điểm
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5" id="stat-p2-breakdown">C1: 0đ • C2: 0đ • C3: 0đ • C4: 0đ</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+            <div class="text-xs text-slate-500 font-medium">Thời gian thực hiện</div>
+            <div class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5" id="stat-time-used">00:00</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+            <div class="text-xs text-slate-500 font-medium">Câu cần ôn tập lại</div>
+            <div class="text-lg sm:text-xl font-bold text-amber-600 mt-0.5">
+              <span id="stat-wrong-count">0</span> câu
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh công cụ lọc xem lại & Chế độ ôn tập câu sai -->
+        <div class="p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 bg-white">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Bộ lọc xem lại:</span>
+            <button onclick="setReviewFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition cursor-pointer">
+              Tất cả (22)
+            </button>
+            <button onclick="setReviewFilter('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Câu sai / Chưa trọn điểm
+            </button>
+            <button onclick="setReviewFilter('flagged')" id="filter-flagged" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Đã gắn cờ
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-practice-wrong" onclick="startWrongPracticeMode()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0
